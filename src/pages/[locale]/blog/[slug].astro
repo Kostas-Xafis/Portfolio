@@ -2,9 +2,9 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import JsonLd from '../../../components/JsonLd.astro';
 import { getCollection, render } from 'astro:content';
-import { LOCALES, formatDate, pairTranslation, slugifyTag, t, type BlogEntry, type Locale } from '../../../lib/i18n';
+import { LOCALES, formatDate, pairTranslation, t, type BlogEntry, type Locale } from '../../../lib/i18n';
 import { hasTechIcon } from '../../../lib/techIcons';
-import TechIcon from '../../../components/TechIcon.astro';
+import TagLinks from '../../../components/TagLinks.astro';
 import ArrowLeftIcon from '../../../components/ArrowLeftIcon.astro';
 import ArrowRightIcon from '../../../components/ArrowRightIcon.astro';
 import CoverImage from '../../../components/CoverImage.astro';
@@ -131,19 +131,7 @@ const postSchema = {
     </div>
     <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-5">{data.title}</h1>
     <p class="text-ink-dim text-xl leading-relaxed">{data.description}</p>
-    {data.tags.length > 0 && (
-      <div class="flex flex-wrap gap-1.5 mt-5">
-        {data.tags.map((tag) => (
-          <a
-            href={`/${locale}/blog/tag/${slugifyTag(tag)}`}
-            class="inline-flex items-center gap-1 font-mono text-[11px] text-ink-dim bg-surface-2 border border-line rounded px-1.5 py-0.5 no-underline hover:text-accent hover:border-accent/50 transition-colors"
-          >
-            {hasTechIcon(tag) ? <TechIcon tag={tag} size={14} /> : '#'}
-            {tag}
-          </a>
-        ))}
-      </div>
-    )}
+    <TagLinks locale={locale} tags={data.tags} class="mt-5 text-[11px]" />
   </header>
 
   {toc.length > 1 && (

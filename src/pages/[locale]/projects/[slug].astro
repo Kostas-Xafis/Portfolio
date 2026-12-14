@@ -7,6 +7,7 @@ import ExternalLinkIcon from '../../../components/ExternalLinkIcon.astro';
 import JsonLd from '../../../components/JsonLd.astro';
 import PostCard from '../../../components/PostCard.astro';
 import StarIcon from '../../../components/StarIcon.astro';
+import StackList from '../../../components/StackList.astro';
 import TechIcon from '../../../components/TechIcon.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { LOCALES, categoryLabel, pairTranslation, statusLabel, t, type Locale, type ProjectEntry } from '../../../lib/i18n';
@@ -111,14 +112,7 @@ const projectSchema = {
     </div>
     <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-5">{data.title}</h1>
 
-    <div class="flex flex-wrap gap-2 mb-6">
-      {data.stack.map((tech) => (
-        <span class="inline-flex items-center gap-1 font-mono text-xs text-ink-dim bg-surface-2 border border-line rounded px-1.5 py-0.5">
-          {hasTechIcon(tech) ? <TechIcon tag={tech} size={13} /> : null}
-          {tech}
-        </span>
-      ))}
-    </div>
+    <StackList stack={data.stack} class="mb-6" />
 
     {(links.repo || links.live || links.paper) && (
       <div class="flex flex-wrap gap-4 text-sm">

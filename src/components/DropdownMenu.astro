@@ -1,0 +1,67 @@
+---
+/** A <details> menu of links: the one control for any choice of more than four.
+ *  Works without JavaScript; the script only adds closing on outside click/Esc. */
+interface Item {
+  href: string;
+  label: string;
+  count?: number;
+  current?: boolean;
+}
+
+interface Props {
+  /** Accessible name of the menu */
+  label: string;
+  /** The current choice, shown on the closed menu */
+  current: string;
+  items: Item[];
+  class?: string;
+}
+
+const { label, current, items, class: className } = Astro.props;
+---
+
+<details data-dropdown class:list={['group relative z-30 w-fit max-w-full font-mono text-xs', className]}>
+  <summary class="flex min-w-[10rem] cursor-pointer list-none items-center justify-between gap-3 rounded border border-line bg-surface px-2.5 py-1.5 text-ink-dim transition-colors hover:border-accent/50 hover:text-accent [&::-webkit-details-marker]:hidden">
+    <span>
+      {label !== current && <span class="sr-only">{label}: </span>}
+      {current}
+    </span>
+    <span aria-hidden="true" class="text-ink-faint transition-transform group-open:rotate-180">▾</span>
+  </summary>
+  <nav aria-label={label}>
+    <ul class="absolute left-0 top-full mt-1 max-h-[60vh] w-max min-w-full max-w-[calc(100vw-2.5rem)] overflow-y-auto rounded border border-line-strong bg-surface py-1 shadow-xl shadow-black/60">
+      {items.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={item.current ? 'page' : undefined}
+            class:list={['block px-3 py-1.5 no-underline hover:bg-surface-2', item.current && 'bg-surface-2 font-semibold']}
+          >
+            {item.label}
+            {item.count !== undefined && <span class="ml-1 text-ink-faint">({item.count})</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</details>
+
+<script>
+  // The document persists across view transitions, so these bind once.
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element;
+    // Keep the menu being used open; close it too once one of its links is picked.
+    const keep = target.closest('a') ? null : target.closest('details[data-dropdown]');
+    document.querySelectorAll<HTMLDetailsElement>('details[data-dropdown][open]').forEach((menu) => {
+      if (menu !== keep) menu.open = false;
+    });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const menu = document.querySelector<HTMLDetailsElement>('details[data-dropdown][open]');
+    if (!menu) return;
+    menu.open = false;
+    menu.querySelector('summary')?.focus();
+  });
+</script>

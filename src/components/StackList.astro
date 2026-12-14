@@ -1,0 +1,22 @@
+---
+/** A project's tech stack as plain text: "TypeScript · Astro · D1". */
+import { hasTechIcon } from '../lib/techIcons';
+import TechIcon from './TechIcon.astro';
+
+interface Props {
+  stack: string[];
+  class?: string;
+}
+
+const { stack, class: className } = Astro.props;
+---
+
+<ul class:list={['flex flex-wrap gap-x-2 gap-y-1 font-mono text-xs text-ink-dim', className]}>
+  {stack.map((tech, i) => (
+    <li class="inline-flex items-center gap-1">
+      {hasTechIcon(tech) ? <TechIcon tag={tech} size={13} /> : null}
+      {tech}
+      {i < stack.length - 1 && <span aria-hidden="true" class="ml-1 text-ink-faint">·</span>}
+    </li>
+  ))}
+</ul>

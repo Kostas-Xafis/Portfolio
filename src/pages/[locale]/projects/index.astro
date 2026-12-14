@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import DropdownMenu from '../../../components/DropdownMenu.astro';
 import ProjectCard from '../../../components/ProjectCard.astro';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { LOCALES, categoryLabel, t, type Locale } from '../../../lib/i18n';
@@ -21,6 +22,7 @@ const byCategory = categories.map((category) => ({
   category,
   entries: projects.filter((p) => p.data.category === category),
 }));
+const groups = byCategory.filter((g) => g.entries.length > 0);
 ---
 
 <BaseLayout
@@ -34,15 +36,18 @@ const byCategory = categories.map((category) => ({
     <p class="text-lg text-ink-dim mb-10">{t(locale, 'projects.subtitle')}</p>
   </header>
 
-  <nav class="flex flex-wrap gap-2 mb-10 font-mono text-xs">
-    {byCategory.filter((g) => g.entries.length > 0).map((g) => (
-      <a href={`#${g.category}`} class="no-underline text-ink-dim hover:text-accent border border-line rounded px-2.5 py-1.5">
-        {categoryLabel(locale, g.category)}
-      </a>
-    ))}
-  </nav>
+  <DropdownMenu
+    label={t(locale, 'projects.jump')}
+    current={t(locale, 'projects.jump')}
+    items={groups.map((g) => ({
+      href: `#${g.category}`,
+      label: categoryLabel(locale, g.category),
+      count: g.entries.length,
+    }))}
+    class="mb-10"
+  />
 
-  {byCategory.filter((g) => g.entries.length > 0).map((group) => (
+  {groups.map((group) => (
     <section class="mb-14 scroll-mt-24" id={group.category} data-reveal>
       <h2 class="text-xl font-semibold tracking-tight mb-4 border-b border-line pb-2">
         {categoryLabel(locale, group.category)}

@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import { slugifyTag, t, type Locale } from '../lib/i18n';
+import DropdownMenu from './DropdownMenu.astro';
+
+interface Props {
+  locale: Locale;
+  /** The tag being viewed; absent on the blog index */
+  current?: string;
+  class?: string;
+}
+
+const { locale, current, class: className } = Astro.props;
+
+const counts = new Map<string, number>();
+for (const post of await getCollection('blog')) {
+  if (post.data.lang !== locale || post.data.draft) continue;
+  for (const tag of post.data.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+}
+const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+const all = t(locale, 'blog.tags.all');
+const items = [
+  { href: `/${locale}/blog`, label: all, current: !current },
+  ...tags.map(([tag, count]) => ({
+    href: `/${locale}/blog/tag/${slugifyTag(tag)}`,
+    label: tag,
+    count,
+    current: tag === current,
+  })),
+];
+---
+
+{tags.length > 0 && (
+  <DropdownMenu
+    label={t(locale, 'blog.tags')}
+    current={current ? `${current} (${counts.get(current)})` : all}
+    items={items}
+    class={className}
+  />
+)}

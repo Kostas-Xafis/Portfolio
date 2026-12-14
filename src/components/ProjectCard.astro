@@ -3,7 +3,7 @@ import type { Locale } from '../lib/i18n';
 import { categoryLabel, statusLabel } from '../lib/i18n';
 import type { ProjectEntry } from '../lib/i18n';
 import { hasTechIcon } from '../lib/techIcons';
-import TechIcon from './TechIcon.astro';
+import StackList from './StackList.astro';
 import StarIcon from './StarIcon.astro';
 import CoverImage from './CoverImage.astro';
 
@@ -54,13 +54,6 @@ const href = `/${locale}/projects/${data.slug}`;
         {data.year}
       </span>
     </div>
-    <div class="flex flex-wrap gap-1.5 mt-3">
-      {data.stack.slice(0, 5).map((tech) => (
-        <span class="inline-flex items-center gap-1 font-mono text-xs text-ink-dim bg-surface-2 border border-line rounded px-1.5 py-0.5">
-          {hasTechIcon(tech) ? <TechIcon tag={tech} size={13} /> : null}
-          {tech}
-        </span>
-      ))}
-    </div>
+    <StackList stack={data.stack.slice(0, 5)} class="mt-3" />
   </div>
 </a>

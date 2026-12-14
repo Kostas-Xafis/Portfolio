@@ -1,9 +1,9 @@
 ---
 import type { Locale } from '../lib/i18n';
-import { formatDate, slugifyTag, t } from '../lib/i18n';
+import { formatDate, t } from '../lib/i18n';
 import type { BlogEntry } from '../lib/i18n';
 import { hasTechIcon } from '../lib/techIcons';
-import TechIcon from './TechIcon.astro';
+import TagLinks from './TagLinks.astro';
 import CoverImage from './CoverImage.astro';
 
 interface Props {
@@ -45,18 +45,6 @@ const readingTime = Math.max(1, Math.ceil((entry.body ?? '').length / 1800));
       {data.title}
     </h3>
     <p class="text-sm text-ink-dim leading-relaxed">{data.description}</p>
-    {data.tags.length > 0 && (
-      <div class="flex flex-wrap gap-1.5 mt-3 relative z-20">
-        {data.tags.map((tag) => (
-          <a
-            href={`/${locale}/blog/tag/${slugifyTag(tag)}`}
-            class="inline-flex items-center gap-1 font-mono text-xs text-ink-dim bg-surface-2 border border-line rounded px-1.5 py-0.5 no-underline hover:text-accent hover:border-accent/50 transition-colors"
-          >
-            {hasTechIcon(tag) ? <TechIcon tag={tag} size={14} /> : '#'}
-            {tag}
-          </a>
-        ))}
-      </div>
-    )}
+    <TagLinks locale={locale} tags={data.tags} class="relative z-20 mt-3 w-fit text-xs" />
   </div>
 </article>

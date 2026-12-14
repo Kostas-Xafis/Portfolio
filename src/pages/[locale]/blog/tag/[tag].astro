@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import ArrowLeftIcon from '../../../../components/ArrowLeftIcon.astro';
 import PostCard from '../../../../components/PostCard.astro';
+import TagMenu from '../../../../components/TagMenu.astro';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import { LOCALES, slugifyTag, t, type Locale } from '../../../../lib/i18n';
 
@@ -45,12 +46,14 @@ const description = `${title} — ${t(locale, 'blog.subtitle')}`;
     </a>
   </nav>
 
-  <header data-reveal class="mb-10">
+  <header data-reveal class="mb-6">
     <h1 class="text-4xl font-bold tracking-tight mb-3">{title}</h1>
     <p class="text-lg text-ink-dim">
       {posts.length} {posts.length === 1 ? t(locale, 'blog.posts.one') : t(locale, 'blog.posts.other')}
     </p>
   </header>
+
+  <TagMenu locale={locale} current={tag} class="mb-10" />
 
   <div class="grid gap-4">
     {posts.map((entry) => <PostCard entry={entry} locale={locale} />)}
