@@ -79,7 +79,7 @@ export const ui = {
   },
   el: {
     name: 'Κωνσταντίνος Χαφής',
-    'name.logo': 'κωνσταντίνος.χάφης',
+    'name.logo': 'κωνσταντίνος.χαφής',
     'nav.home': 'Αρχική',
     'nav.projects': 'Έργα',
     'nav.blog': 'Blog',

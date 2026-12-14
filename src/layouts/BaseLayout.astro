@@ -134,7 +134,9 @@ const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
           }
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+      // Any pixel counts: a share of the element can never be met by a section
+      // many screens tall (the project categories on phones).
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' },
     );
   }
   function revealScan() {

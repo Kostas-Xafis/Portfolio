@@ -19,16 +19,16 @@ const alternateHref = is404 ? `/${alternateLocale}` : switchLocalePath(path, alt
 ---
 
 <header transition:persist="site-header" class="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
-  <div class="w-full max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+  <div class="w-full max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-2 sm:gap-4">
     <a
       href={`/${locale}`}
       data-logo
       data-label-en={t('en', 'name.logo')}
       data-label-el={t('el', 'name.logo')}
-      class="flex items-center gap-2.5 text-ink no-underline hover:text-accent-strong transition-colors"
+      class="flex items-center gap-2 sm:gap-2.5 text-ink no-underline hover:text-accent-strong transition-colors"
     >
-      <span class="w-7 h-7 rounded bg-accent text-bg font-mono font-bold text-sm flex items-center justify-center">KX</span>
-      <span class="font-mono text-base tracking-wide">{t(locale, 'name.logo')}</span>
+      <span class="shrink-0 w-7 h-7 rounded bg-accent text-bg font-mono font-bold text-sm flex items-center justify-center">KX</span>
+      <span class="font-mono text-[length:min(1rem,4vw)] tracking-wide">{t(locale, 'name.logo')}</span>
     </a>
 
     <nav class="hidden sm:flex items-center gap-6 text-base">
@@ -77,7 +77,7 @@ const alternateHref = is404 ? `/${alternateLocale}` : switchLocalePath(path, alt
     <button
       id="nav-toggle"
       type="button"
-      class="sm:hidden flex flex-col justify-center items-center w-9 h-9 gap-1.5 text-ink-dim"
+      class="sm:hidden shrink-0 -mr-2 flex flex-col justify-center items-center w-9 h-9 gap-1.5 text-ink-dim"
       aria-label={t(locale, 'nav.menu')}
       aria-expanded="false"
       aria-controls="nav-mobile"
