@@ -157,6 +157,8 @@ a {
 
 .prose-dark {
   @apply text-ink-dim;
+  /* Long identifiers in inline code must not widen the page on phones */
+  overflow-wrap: break-word;
 }
 
 .prose-dark h1,

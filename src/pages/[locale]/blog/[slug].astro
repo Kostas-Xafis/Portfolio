@@ -129,7 +129,7 @@ const postSchema = {
       <span aria-hidden="true">·</span>
       <span>{readingTime} {t(locale, 'blog.reading')}</span>
     </div>
-    <h1 class="text-4xl sm:text-5xl font-bold tracking-tight mb-5">{data.title}</h1>
+    <h1 class="text-[length:min(2.25rem,8.5vw)] leading-tight break-words md:text-5xl font-bold tracking-tight mb-5">{data.title}</h1>
     <p class="text-ink-dim text-xl leading-relaxed">{data.description}</p>
     <TagLinks locale={locale} tags={data.tags} class="mt-5 text-[11px]" />
   </header>
